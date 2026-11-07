@@ -1,0 +1,20 @@
+# Generated data and index (rebuild with the scripts in src/)
+data/*
+!data/.gitkeep
+index/*
+!index/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
