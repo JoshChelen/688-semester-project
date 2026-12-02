@@ -21,3 +21,7 @@ Thumbs.db
 
 # API key (never commit)
 .env
+
+# Office lock files and scratch poster copies
+~$*
+poster/*_v2.pptx

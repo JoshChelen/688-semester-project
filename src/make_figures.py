@@ -200,36 +200,37 @@ def figure_pipeline():
     fig, ax = blank_canvas(13, 8.6, ymax=69)
 
     # Row 1: building the search index (the midterm work).
+    # The method only: no experiment-specific numbers (those belong in the Experimental Study).
     section_label(ax, 1, 67, "1.  BUILD THE SEARCH INDEX")
-    box(ax, 1, 50, 29, 14, "300 questions",
-        "100 NQ (single-hop)\n100 HotpotQA bridge · 100 comparison\n+ their Wikipedia text")
-    box(ax, 35.5, 50, 29, 14, "6,273 chunks",
-        "paragraph-sized pieces,\nduplicates removed,\nlong ones split at 200 words")
+    box(ax, 1, 50, 29, 14, "Questions + documents",
+        "a set of questions and\nthe documents that\ncan answer them")
+    box(ax, 35.5, 50, 29, 14, "Paragraph chunks",
+        "split documents into paragraphs,\nremove duplicates,\nsplit paragraphs that are too long")
     box(ax, 70, 50, 29, 14, "Search index",
-        "MiniLM embeddings\n(384 numbers per chunk)\nin a FAISS index")
+        "embed each chunk as a vector\n(MiniLM) and index the\nvectors for search (FAISS)")
     arrow(ax, (30, 57), (35.5, 57))
     arrow(ax, (64.5, 57), (70, 57))
 
-    # Row 2: the three systems (the final project).
+    # Row 2: the three systems.
     section_label(ax, 1, 44, "2.  ANSWER EACH QUESTION THREE WAYS")
     box(ax, 1, 17, 29, 23, "No Retrieval",
-        "Haiku answers\nfrom memory alone\n\n1 model call", accent=COLOR["no_retrieval"])
+        "the language model\nanswers from its\nown knowledge", accent=COLOR["no_retrieval"])
     box(ax, 35.5, 17, 29, 23, "Classic RAG",
-        "1 search with the question\n→ top 5 chunks → Haiku\n\n1 model call\n(+ control run with k=10)",
+        "search once with\nthe question\n→ top passages\n→ language model answers",
         accent=COLOR["classic_rag"])
     box(ax, 70, 17, 29, 23, "Multi-Hop RAG",
-        "search the question, then write\na sub-question from what was\nfound and search again\n(up to 4 searches) → Haiku\n\n~2.6 model calls",
+        "search the question → the model\nreads the passages and writes a\nsub-question naming what it found\n→ search again (up to 4 searches)\n→ answers from all passages",
         accent=COLOR["multi_hop_rag"])
-    # The index feeds both RAG systems through the same retrieve() function.
-    arrow(ax, (84.5, 50), (84.5, 40.2), "retrieve(query, k)", label_offset=(0, 0.4))
-    arrow(ax, (78, 50), (55, 40.2), "retrieve(query, k)", label_offset=(-1, 0.6), rad=0.12)
+    # The index feeds both RAG systems through the same search function.
+    arrow(ax, (84.5, 50), (84.5, 40.2), "search", label_offset=(0, 0.4))
+    arrow(ax, (78, 50), (55, 40.2), "search", label_offset=(-1, 0.6), rad=0.12)
 
-    # Row 3: grading.
-    box(ax, 1, 3, 98, 9, "Grade every answer:   Exact Match  ·  F1  ·  gold-paragraph recall  ·  tokens  ·  time",
+    # Row 3: evaluation.
+    box(ax, 1, 3, 98, 9, "Evaluate each answer against the gold set:   Exact Match  ·  F1  ·  gold-paragraph recall  ·  cost",
         title_size=13, fill="#f4f3ef")
     for cx in (15.5, 50, 84.5):
         arrow(ax, (cx, 17), (cx, 12.2))
-    ax.text(50, 0.6, "All three systems use the same model (Claude Haiku 5.5) and the same answer prompt.",
+    ax.text(50, 0.6, "All three systems share the same language model, search index, and answer instructions.",
             ha="center", va="center", fontsize=10.5, color=MUTED)
     save(fig, "pipeline")
 
